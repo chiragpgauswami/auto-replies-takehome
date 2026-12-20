@@ -2,6 +2,8 @@
 
 [Review all 24 results](queue.md) · [Client note](CLIENT.md)
 
+Open [demo.html](demo.html) locally in a browser for an animated walkthrough. Try messages 5, 11 and 14. Rebuild with `python3 walkthrough.py` using the original fictional sample only. The explanations and masking are specific to this sample.
+
 Run from the repository root with Python 3.9+.
 
 ```sh
