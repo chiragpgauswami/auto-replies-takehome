@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kelvin • Support desk</title>
+<link rel="stylesheet" href="desk.css">
+<header><strong><i>K</i> Kelvin <span>/ Support desk</span></strong><div><small>● Sample inbox · Sending disabled</small> <a href="demo.html">How it works ↗</a></div></header>
+<main>
+<div class="bar"><h1>Inbox review</h1><div><button id="exportLog">Export review log ↓</button> <button id="reset">Reset demo</button></div></div>
+<nav aria-label="Filter queue"></nav>
+<section>
+<aside><input type="search" id="search" placeholder="Search email or ticket…" aria-label="Search email or ticket"><div id="list"></div></aside>
+<article>
+<div class="bar"><button id="back">← Inbox</button><small id="meta"></small><b id="tag"></b></div>
+<h2 id="subject"></h2><p id="body"></p>
+<div class="reason"><label>Decision details</label><p id="why"></p><div id="record"></div><div id="related"></div></div>
+<div id="response">
+<label for="reply" id="heading"></label>
+<textarea id="reply" rows="3"></textarea><p id="action"></p>
+<div id="checks"><label><input type="checkbox" id="identity"> Sender verified</label><label><input type="checkbox" id="live"> Live ticket checked</label> <small>Simulated checks</small></div>
+<input id="note" placeholder="Reviewer note or correction (required to reject)" aria-label="Reviewer note">
+<div class="bar" id="buttons"><button id="reject">Reject draft</button><button id="accept" class="primary"></button></div>
+</div>
+<div id="history"></div>
+</article>
+</section>
+<footer>11 Dec 2026 · Fictional sample · Decisions stay in this browser. Only use sample information.</footer>
+</main>
+<script src="sample.js"></script><script src="desk.js"></script></html>

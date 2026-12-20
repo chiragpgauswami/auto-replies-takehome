@@ -31,3 +31,6 @@ for lane, key, time, ref, related, result in queue(data):
     examples.append([key, time, m['subject'], body, fact, why, lane, result])
 template = (ROOT / 'demo.html.in').read_text()
 (ROOT / 'demo.html').write_text(template.replace('__DATA__', json.dumps(sorted(examples)).replace('<', r'\u003c')))
+
+# Share the same masked sample and decisions with the static dashboard.
+(ROOT / 'sample.js').write_text('const messages = ' + json.dumps(examples, indent=2) + ';\n')
