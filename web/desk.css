@@ -65,3 +65,7 @@ dialog[open]{animation:enter .25s ease-out}
 #questionForm{margin-top:14px}
 #question{min-width:0;flex:1}
 @media(max-width:800px){header div{display:flex}header a{margin:0 8px;font-size:13px}main>.bar>div{display:flex;gap:4px;flex-wrap:wrap}main>.bar button{padding:8px}}
+#completion{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px;background:#e3f7ef;color:#086148;border-radius:10px}
+#completion strong{font-size:15px}
+#warning{background:#fff1d5;padding:10px;border-radius:8px}
+#reply:disabled{opacity:1;background:#f5f7fb;color:#36465e}

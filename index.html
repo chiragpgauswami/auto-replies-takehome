@@ -3,10 +3,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kelvin • Support desk</title>
-<link rel="stylesheet" href="web/desk.css">
+<link rel="stylesheet" href="web/desk.css?v=2">
 <header><strong><i>K</i> Kelvin <span>/ Support desk</span></strong><div><small>● Sample inbox · Sending disabled</small> <a href="docs/watch.html">Watch demo</a><a href="demo.html">How it works ↗</a></div></header>
 <main>
 <div class="bar"><h1>Inbox review</h1><div><button class="primary" id="ask">✦ Ask inbox</button> <button id="exportLog">Export review log ↓</button> <button id="reset">Reset demo</button></div></div>
+<p role="alert" id="warning" hidden></p>
 <nav aria-label="Filter queue"></nav>
 <section>
 <aside><input type="search" id="search" placeholder="Search email or ticket…" aria-label="Search email or ticket"><div id="list"></div></aside>
@@ -21,6 +22,10 @@
 <input id="note" placeholder="Reviewer note or correction (required to reject)" aria-label="Reviewer note">
 <div class="bar" id="buttons"><button id="reject">Reject draft</button><button id="accept" class="primary"></button></div>
 </div>
+<div id="completion" hidden>
+  <strong id="saved" role="status"></strong>
+  <button id="revise">Revise decision</button>
+</div>
 <div id="history"></div>
 </article>
 </section>
@@ -33,4 +38,4 @@
 <div id="ideas"><button>Which emails need urgent review?</button><button>Show refund requests</button><button>What happened on SR-40112?</button><button>Summary</button></div>
 <form id="questionForm"><input id="question" placeholder="Ask about a topic, email ID or ticket…" aria-label="Question" required maxlength="300"><button class="primary">Ask →</button></form>
 </dialog>
-<script src="web/sample.js"></script><script src="web/desk.js"></script><script src="web/chat.js"></script></html>
+<script src="web/sample.js"></script><script src="web/desk.js?v=2"></script><script src="web/chat.js?v=2"></script></html>

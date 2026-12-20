@@ -1,6 +1,20 @@
 const $ = id => document.getElementById(id)
 const key = 'kelvin-review-v1'
-let log = JSON.parse(localStorage.getItem(key) || '[]')
+function warn(message){
+  $('warning').textContent = message
+  $('warning').hidden = false
+}
+function readLog(){
+  const data = JSON.parse(localStorage.getItem(key) || '[]')
+  if(!Array.isArray(data) || !data.every(e=>e && typeof e.id==='string' && typeof e.status==='string')){
+    throw new Error('Invalid log')
+  }
+  return data
+}
+let log = []
+try { log = readLog() }
+catch { warn('Saved reviews could not be loaded. Check browser storage or reset the demo.') }
+let locked = false
 let filter = 'Inbox', current
 const reviewed = m => log.some(entry => entry.id === m[0])
 const filters = {
@@ -50,12 +64,17 @@ function refresh() {
   document.querySelector('article').hidden = !rows.length
   if (rows.length) select(rows[0],false)
 }
-function select(m, open=true) {
+function select(m, open=true, revising=false) {
   current=m
   if(open) document.body.classList.add('reading')
   const [id,time,title,body,fact,why,lane,result]=m
   const draft=lane==='Draft'
   const entries=log.filter(e=>e.id===id)
+  locked = entries.length > 0 && !revising
+  $('completion').hidden = !locked
+  $('saved').textContent = locked ? entries.at(-1).status + ' · Saved locally' : ''
+  $('buttons').hidden = $('note').hidden = locked
+  $('reply').disabled = locked
   const article=document.querySelector('article')
   article.hidden=false
   article.classList.remove('animate')
@@ -75,31 +94,49 @@ function select(m, open=true) {
       filter='Inbox'; $('search').value=''; select(peer)
     }
   }
-  $('heading').textContent=draft?'Suggested reply · editable':'Recommended next step'
+  $('heading').textContent=draft ? (locked ? 'Saved draft' : 'Suggested reply · editable') : 'Recommended next step'
   $('reply').hidden=$('checks').hidden=$('reject').hidden=!draft
-  $('reply').value=draft ? entries.at(-1)?.reply || result : ''
+  $('checks').hidden = locked || !draft
+  $('reply').value=draft ? (entries.at(-1)?.reply ?? result) : ''
   $('action').textContent=draft?'':result
   $('note').value=''
+  $('note').placeholder = draft ? 'Reviewer note (required to reject)' : 'Reviewer note (optional)'
   $('identity').checked=$('live').checked=false
   $('accept').textContent=draft?'Approve draft':'Mark reviewed'
   $('history').replaceChildren()
   for(const e of entries.reverse()){
-    element('p',e.status+' · '+new Date(e.at).toLocaleString()+' · '+e.note,$('history'))
+    element('p',e.status+' · '+new Date(e.at).toLocaleString()+(e.note ? ' · '+e.note : ''),$('history'))
   }
   validate()
 }
 function validate(){
-  $('accept').disabled = current[6]==='Draft' && !($('identity').checked && $('live').checked && $('reply').value.trim())
-  $('reject').disabled = !$('note').value.trim()
+  $('accept').disabled = locked || current[6]==='Draft' && !($('identity').checked && $('live').checked && $('reply').value.trim())
+  $('reject').disabled = locked || !$('note').value.trim()
 }
 function save(status){
+  if(!current || locked) return
+  validate()
+  if($(status==='Rejected'?'reject':'accept').disabled) return
   const entry={id:current[0],at:new Date().toISOString(),status,note:$('note').value.trim(),
     reply:$('reply').value,original:current[7],identity:$('identity').checked,live:$('live').checked}
-  log.push(entry)
-  localStorage.setItem(key,JSON.stringify(log))
-  if(filters[filter](current)) select(current)
-  else refresh()
+  try {
+    const latest = readLog()
+    if(JSON.stringify(latest)!==JSON.stringify(log)){
+      warn('The review log changed in another tab. Reload before saving.')
+      return
+    }
+    const next = [...log,entry]
+    localStorage.setItem(key,JSON.stringify(next))
+    log = next
+  } catch {
+    warn('Review not saved. Check browser storage and try again.')
+    return
+  }
+  $('warning').hidden = true
+  if(!filters[filter](current) && status!=='Reviewed') refresh()
+  else select(current)
 }
+$('revise').onclick=()=>select(current,true,true)
 $('response').oninput=validate
 $('reject').onclick=()=>save('Rejected')
 $('accept').onclick=()=>save(current[6]==='Draft'?'Approved':'Reviewed')
@@ -107,7 +144,8 @@ $('search').oninput=refresh
 $('back').onclick=()=>document.body.classList.remove('reading')
 $('reset').onclick=()=>{
   if(confirm('Clear all local review history and edits?')){
-    localStorage.removeItem(key); location.reload()
+    try { localStorage.removeItem(key); location.reload() }
+    catch { warn('Reset failed. Browser storage is unavailable.') }
   }
 }
 $('exportLog').onclick=()=>{
