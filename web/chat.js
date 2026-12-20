@@ -1,17 +1,22 @@
 // Extractive answers use only the masked browser dataset.
 function retrieve(query, rows, previous = rows) {
   const q = query.toLowerCase().replace(/sr[ -]?(\d+)/g, 'sr-$1')
-  const scope = /\b(these|those|them|that ticket|this ticket|of these)\b/.test(q) ? previous : rows
+  const followUp = /\b(these|those|them|that ticket|this ticket)\b/.test(q)
+  let scope = followUp ? previous : rows
   const refs = q.match(/\b(?:m\d+|sr-\d+|kh-\d+)\b/g)
-  if (refs) return scope.filter(m => refs.some(ref =>
+  if (refs) scope = scope.filter(m => refs.some(ref =>
     [m[0],m[2],m[3],m[4]].join(' ').toLowerCase().replace(/sr (\d+)/g,'sr-$1')
       .split(/[^a-z0-9-]+/).includes(ref)))
-  if (/urgent|priority/.test(q)) return scope.filter(m=>['Immediate','Escalate'].includes(m[6]))
-  if (/draft/.test(q)) return scope.filter(m=>m[6]==='Draft')
-  if (/repeat|follow.up|duplicate/.test(q)) return scope.filter(m=>m[5].startsWith('Other emails'))
-  if (/privacy|sensitive|personal data/.test(q)) return scope.filter(m=>m[6]==='Restricted')
-  if (/refund|money back/.test(q)) return scope.filter(m=>/refund|money back/i.test(m[2]+m[3]))
-  if (/summary|summari[sz]e|overview|all emails/.test(q)) return scope
+  const topics = [
+    [/urgent|priority/, m=>['Immediate','Escalate'].includes(m[6])],
+    [/draft/, m=>m[6]==='Draft'],
+    [/repeat|follow.up|duplicate/, m=>m[5].startsWith('Other emails')],
+    [/privacy|sensitive|personal data/, m=>m[6]==='Restricted'],
+    [/refund|money back/, m=>/refund|money back/i.test(m[2]+m[3])]
+  ]
+  const filters = topics.filter(([pattern])=>pattern.test(q))
+  if(filters.length) return scope.filter(m=>filters.every(([,matches])=>matches(m)))
+  if(refs || /summary|summari[sz]e|overview|all emails|that ticket|this ticket/.test(q)) return scope
   const ignore = new Set('what which who why where when did does how many are can you show find about email message ticket please have the for and need request with that this these those them from'.split(' '))
   const terms = (q.match(/[a-z0-9]+/g)||[]).map(t=>t.replace(/s$/,'')).filter(t=>t.length>2&&!ignore.has(t))
   return terms.length ? scope.filter(m=>terms.some(t=>m.slice(2,5).join(' ').toLowerCase().includes(t))) : []
@@ -23,7 +28,7 @@ if(typeof document !== 'undefined'){
   const chat = $('chat'), logBox = $('conversation')
   function answer(query){
     const rows = retrieve(query,messages,previous)
-    if(rows.length) previous=rows
+    previous=rows
     const bubble = element('p',query,logBox,'question')
     const count = lane=>rows.filter(m=>m[6]===lane).length
     let text = 'No matches. Try a ticket number, “refund” or “microwave”.'
