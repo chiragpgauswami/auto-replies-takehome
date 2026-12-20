@@ -37,3 +37,17 @@ class InboxTest(unittest.TestCase):
         ticket["slot"] = "14:00-17:00"
         tickets.append(ticket)
         self.assertEqual(queue(self.data)[0][0], "Check")
+
+    def test_dashboard_matches_queue_without_sample_personal_numbers(self):
+        script = (ROOT / "sample.js").read_text(encoding="utf8")
+        rows = json.loads(script.removeprefix("const messages = ").strip().removesuffix(";"))
+        self.assertCountEqual([(row[0], row[6], row[7]) for row in rows],
+                              [(r[1], r[0], r[-1]) for r in queue(self.data)])
+        for number in ("4521 8890 1234", "90000 11223"):
+            self.assertNotIn(number, script)
+
+    def test_related_emails_are_held_even_before_last_followup(self):
+        rows = {r[1]: r for r in queue(self.data)}
+        self.assertEqual(rows["m01"][4], "m07, m15")
+        for key in ("m01", "m07", "m15", "m12", "m22"):
+            self.assertNotEqual(rows[key][0], "Draft")
