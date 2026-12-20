@@ -1,6 +1,6 @@
 # Kelvin support inbox
 
-[Open the live dashboard](https://chiragpgauswami.github.io/auto-replies-takehome/) · [Watch the 53-second demo](https://chiragpgauswami.github.io/auto-replies-takehome/review.mp4) · [Review all 24 results](queue.md) · [Client note](CLIENT.md)
+[Open the live dashboard](https://chiragpgauswami.github.io/auto-replies-takehome/) · [Watch the 53-second demo](https://chiragpgauswami.github.io/auto-replies-takehome/review.mp4?v=kokoro) · [Review all 24 results](queue.md) · [Client note](CLIENT.md)
 
 Kelvin asked for automatic replies by Monday. The sample contains a possible appliance hazard, a personal ID and repeated requests about the same visit. The desk puts safety first and prepares **6 drafts for 24 emails**. Nothing is sent.
 
@@ -40,4 +40,4 @@ At an assumed 45 seconds of review per message, budget 22.5 team hours weekly be
 
 ## Recording
 
-The video shows the actual dashboard in Chrome with simulated review actions. I edited it in HyperFrames with macOS Samantha narration and a locally generated MusicGen Small instrumental. The audio model is only used for the video.
+The video shows the actual dashboard in Chrome with simulated review actions. I edited it in HyperFrames with Kokoro TTS (af_heart) narration and a locally generated MusicGen Small instrumental. The audio model is only used for the video.
