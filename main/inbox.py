@@ -23,7 +23,7 @@ def classify(text, refs, tickets, today, repeated):
     for pattern, lane, action in RULES:
         if re.search(pattern, text):
             return lane, action
-    if len(refs) != 1:
+    if len(refs) != 1 or re.search(r"\bsr[- ]*\d", REFERENCE.sub("", text)):
         return "Check", "Ask for one complete service reference. Never guess digits."
     matches = tickets[refs[0]]
     if len(matches) != 1:
