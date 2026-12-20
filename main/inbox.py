@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 from datetime import date, datetime
 from pathlib import Path
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = re.compile(r"\bsr[- ](\d{5})\b", re.I)
 RULES = [
     ("burning|smoke|electric shock|fire", "Immediate", "Product safety • Call now using the safety protocol."),
@@ -77,7 +77,7 @@ def queue(data):
 
 
 if __name__ == "__main__":
-    data = json.loads((ROOT / "client-inbox.json").read_text(encoding="utf8"))
+    data = json.loads((ROOT / "data/client-inbox.json").read_text(encoding="utf8"))
     rows = queue(data)
     counts = Counter(row[0] for row in rows)
     lines = ["# Kelvin | Inbox review", "",
@@ -87,6 +87,6 @@ if __name__ == "__main__":
              "| Queue | ID | IST | Reference | Related | Next step or proposed reply |",
              "|---|---|---|---|---|---|"]
     lines.extend("| " + " | ".join(row) + " |" for row in rows)
-    output = ROOT / "queue.md"
+    output = ROOT / "docs/queue.md"
     output.write_text("\n".join(lines) + "\n", encoding="utf8")
     print(output, dict(counts))

@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kelvin · Product walkthrough</title>
+<style>
+body{background:#0d2035;color:white;font:16px/1.55 system-ui;margin:3% auto;width:min(94%,1100px)}
+a{color:#91efd0}video{width:100%;display:block;border-radius:14px;background:#091828;aspect-ratio:16/9}
+button{font:inherit;background:#203954;color:white;border:none;padding:10px 15px;border-radius:10px;cursor:pointer}
+button:hover,button[aria-current=true]{background:#91efd0;color:#0d2035}nav{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0}
+</style>
+<a href="../index.html">← Open support desk</a>
+<h1>How Kelvin reviews 24 emails</h1>
+<video controls playsinline preload="metadata" poster="../media/poster.jpg" src="../media/review.mp4">
+<track kind="captions" srclang="en" label="English" src="../media/review.vtt">
+</video>
+<nav><button data-t="0">0:00 Safety</button><button data-t="10">0:10 Privacy</button><button data-t="14">0:14 Follow-ups</button><button data-t="20">0:20 Drafts</button><button data-t="32">0:32 Decisions</button><button data-t="47">0:47 Ask inbox</button><button data-t="70">1:10 Rules & rollout</button></nav>
+<a href="../demo.html">Try the animated decision walkthrough →</a>
+<script>
+const film=document.querySelector('video'), chapters=[...document.querySelectorAll('button')]
+for(const b of chapters)b.onclick=()=>{film.currentTime=Number(b.dataset.t);film.play()}
+film.ontimeupdate=()=>{
+ const current=chapters.filter(b=>Number(b.dataset.t)<=film.currentTime).pop()
+ for(const b of chapters)b.setAttribute('aria-current',b===current)
+}
+</script></html>

@@ -1,12 +1,12 @@
 import json
 import unittest
 
-from inbox import ROOT, queue
+from main.inbox import ROOT, queue
 
 
 class InboxTest(unittest.TestCase):
     def setUp(self):
-        self.data = json.loads((ROOT / "client-inbox.json").read_text(encoding="utf8"))
+        self.data = json.loads((ROOT / "data/client-inbox.json").read_text(encoding="utf8"))
 
     def test_replay(self):
         rows = queue(self.data)
@@ -39,7 +39,7 @@ class InboxTest(unittest.TestCase):
         self.assertEqual(queue(self.data)[0][0], "Check")
 
     def test_dashboard_matches_queue_without_sample_personal_numbers(self):
-        script = (ROOT / "sample.js").read_text(encoding="utf8")
+        script = (ROOT / "web/sample.js").read_text(encoding="utf8")
         rows = json.loads(script.removeprefix("const messages = ").strip().removesuffix(";"))
         self.assertCountEqual([(row[0], row[6], row[7]) for row in rows],
                               [(r[1], r[0], r[-1]) for r in queue(self.data)])

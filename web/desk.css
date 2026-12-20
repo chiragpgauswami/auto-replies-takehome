@@ -53,3 +53,15 @@ section{display:block}article,.reading aside{display:none}.reading article,#back
 h1{margin-bottom:0}nav{margin-top:12px}#list{height:60vh}
 }
 @media(prefers-reduced-motion:reduce){article.animate{animation:none}}
+dialog{width:min(680px,94vw);padding:24px;border:0;border-radius:20px;color:inherit;box-shadow:0 20px 100px #12233844}
+dialog::backdrop{background:#12233888}
+dialog[open]{animation:enter .25s ease-out}
+#conversation{position:relative;height:44vh;overflow:auto;padding:12px 0;margin:12px 0;border-block:1px solid #dae0e7}
+#conversation p{background:#f1f5fb;border-radius:12px;padding:14px;margin:8px 0}
+#conversation .question{background:#234ed8;color:white;width:fit-content;margin-left:auto}
+#conversation button{display:block;text-align:left;width:100%;margin-bottom:6px}
+#ideas,#questionForm{display:flex;gap:6px;flex-wrap:wrap}
+#ideas button{font-size:13px;padding:6px 10px}
+#questionForm{margin-top:14px}
+#question{min-width:0;flex:1}
+@media(max-width:800px){header div{display:flex}header a{margin:0 8px;font-size:13px}main>.bar>div{display:flex;gap:4px;flex-wrap:wrap}main>.bar button{padding:8px}}

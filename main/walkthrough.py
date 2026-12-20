@@ -3,7 +3,7 @@ from inbox import ROOT, queue
 import json
 import re
 
-data = json.loads((ROOT / 'client-inbox.json').read_text())
+data = json.loads((ROOT / 'data/client-inbox.json').read_text())
 messages = {m['id']: m for m in data['inbox']}
 tickets = {t['ticket']: t for t in data['open_tickets_export']['tickets']}
 examples = []
@@ -29,8 +29,8 @@ for lane, key, time, ref, related, result in queue(data):
                'Action':'A booking record alone cannot complete this request.',
                'Route':'This is business correspondence. Skip the customer reply.'}[lane]
     examples.append([key, time, m['subject'], body, fact, why, lane, result])
-template = (ROOT / 'demo.html.in').read_text()
+template = (ROOT / 'web/demo.html.in').read_text()
 (ROOT / 'demo.html').write_text(template.replace('__DATA__', json.dumps(sorted(examples)).replace('<', r'\u003c')))
 
 # Share the same masked sample and decisions with the static dashboard.
-(ROOT / 'sample.js').write_text('const messages = ' + json.dumps(examples, indent=2) + ';\n')
+(ROOT / 'web/sample.js').write_text('const messages = ' + json.dumps(examples, indent=2) + ';\n')

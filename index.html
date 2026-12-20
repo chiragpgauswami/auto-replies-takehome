@@ -3,10 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kelvin • Support desk</title>
-<link rel="stylesheet" href="desk.css">
-<header><strong><i>K</i> Kelvin <span>/ Support desk</span></strong><div><small>● Sample inbox · Sending disabled</small> <a href="demo.html">How it works ↗</a></div></header>
+<link rel="stylesheet" href="web/desk.css">
+<header><strong><i>K</i> Kelvin <span>/ Support desk</span></strong><div><small>● Sample inbox · Sending disabled</small> <a href="docs/watch.html">Watch demo</a><a href="demo.html">How it works ↗</a></div></header>
 <main>
-<div class="bar"><h1>Inbox review</h1><div><button id="exportLog">Export review log ↓</button> <button id="reset">Reset demo</button></div></div>
+<div class="bar"><h1>Inbox review</h1><div><button class="primary" id="ask">✦ Ask inbox</button> <button id="exportLog">Export review log ↓</button> <button id="reset">Reset demo</button></div></div>
 <nav aria-label="Filter queue"></nav>
 <section>
 <aside><input type="search" id="search" placeholder="Search email or ticket…" aria-label="Search email or ticket"><div id="list"></div></aside>
@@ -26,4 +26,11 @@
 </section>
 <footer>11 Dec 2026 · Fictional sample · Decisions stay in this browser. Only use sample information.</footer>
 </main>
-<script src="sample.js"></script><script src="desk.js"></script></html>
+<dialog id="chat">
+<div class="bar"><strong>✦ Ask inbox</strong><button id="closeChat">Close ×</button></div>
+<small>Local search · 24 masked emails · 7 am ticket snapshot</small>
+<div id="conversation" role="log"></div>
+<div id="ideas"><button>Which emails need urgent review?</button><button>Show refund requests</button><button>What happened on SR-40112?</button><button>Summary</button></div>
+<form id="questionForm"><input id="question" placeholder="Ask about a topic, email ID or ticket…" aria-label="Question" required maxlength="300"><button class="primary">Ask →</button></form>
+</dialog>
+<script src="web/sample.js"></script><script src="web/desk.js"></script><script src="web/chat.js"></script></html>

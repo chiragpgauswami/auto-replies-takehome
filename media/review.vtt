@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:07.517
+Kelvin asked for automatic replies to every email. But look at the first case. A customer reports a burning smell.
+
+00:00:08.000 --> 00:00:13.279
+That goes straight to safety review. And here, a personal identification number is hidden.
+
+00:00:14.000 --> 00:00:19.162
+Three emails mention the same visit. An agent can check them together before calling back.
+
+00:00:20.500 --> 00:00:25.527
+Now let's open the six drafts. This one matches a single ticket in the morning export.
+
+00:00:26.500 --> 00:00:31.757
+I can edit the reply. Approval stays locked until I check the sender and the current booking.
+
+00:00:32.300 --> 00:00:37.899
+These checks are simulated. Approving saves my decision locally. It never sends an email.
+
+00:00:38.600 --> 00:00:43.655
+I can also reject a draft and explain why. The review log keeps both decisions.
+
+00:00:47.000 --> 00:00:53.089
+What if I want to explore the whole inbox? Ask Inbox searches all twenty four masked emails locally.
+
+00:00:54.000 --> 00:00:59.301
+Here are two refund requests. The ticket export can't tell us when either payment will arrive.
+
+00:01:00.000 --> 00:01:05.727
+I can also type a ticket number. The search finds three messages and shows the original wording.
+
+00:01:06.200 --> 00:01:09.729
+Clicking a source opens the email so I can check it myself.
+
+00:01:10.200 --> 00:01:16.471
+The walkthrough explains each decision. Python rules match ticket numbers and flag risks before drafting.
+
+00:01:17.000 --> 00:01:24.295
+I'd start Monday with human review. Before sending anything automatically, we'd need verified senders and live ticket data.
